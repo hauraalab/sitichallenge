@@ -34,7 +34,9 @@ Kawalan: WASD / anak panah / seret skrin untuk jalan, Space untuk panggil, E unt
 
 ## Deploy dan release
 
-Mana-mana static host dengan HTTPS. Vercel baca `vercel.json` terus; Netlify / Cloudflare Pages guna `npm run build` dan folder `dist`.
+GitHub Pages: push ke `main` akan uji, bina dan terbit secara automatik ke https://hauraalab.github.io/sitichallenge/ (hidupkan sekali di Settings > Pages > Source > GitHub Actions).
+
+Host lain: mana-mana static host dengan HTTPS. Vercel baca `vercel.json` terus; Netlify / Cloudflare Pages guna `npm run build` dan folder `dist`.
 
 1. Naikkan `version` dalam `package.json` (satu-satunya sumber versi).
 2. Tambah entri di atas sekali dalam `changelog.json`. Build akan gagal kalau tertinggal.
