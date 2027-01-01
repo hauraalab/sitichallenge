@@ -89,7 +89,7 @@ export function hearing(player, cat) {
   return {
     d,
     heard: d < HEAR,
-    gain: 0.08 + 0.92 * Math.pow(k, 1.5),
+    gain: 0.24 + 0.76 * Math.pow(k, 1.5),
     cutoff: 700 + 9000 * k * k,
     angle: Math.atan2(cat.z - player.z, cat.x - player.x),
     spread: 0.16 + 0.75 * (1 - k), // separuh lebar lengkok visual (radian): makin jauh makin kabur

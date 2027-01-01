@@ -19,7 +19,7 @@ Kawalan: WASD / anak panah / seret skrin untuk jalan, Space untuk panggil, E unt
 | Kehendak challenge | Dalam game |
 | --- | --- |
 | Lokasi khusus | 17 tempat menyorok: bawah rumah bertiang, celah pokok pisang, semak-samun, sampan, pondok sawah, reban |
-| Mekanik panggilan | Butang Panggil, cooldown 2.6 saat, Comot menyahut kalau dalam jarak 46 m |
+| Mekanik panggilan | Butang Panggil ("pss pss pss"), cooldown 2.6 saat, Comot menyahut kalau dalam jarak 46 m |
 | Petunjuk arah bunyi | Pan HRTF + stereo, makin jauh makin perlahan dan malap, bunyi dari selatan lebih malap. Gelombang kuning sebagai bantuan visual (boleh ditutup) |
 | Petunjuk | Kesan atas tanah, tapak kaki, orang kampung, buku nota dengan peta |
 | Had masa senja | 5:30 hingga 7:15 petang dalam game; matahari, bayang dan langit berubah secara langsung |
@@ -29,7 +29,7 @@ Kawalan: WASD / anak panah / seret skrin untuk jalan, Space untuk panggil, E unt
 - `src/layout.js`: koordinat kampung, collision, zon (tiada three.js, boleh diuji)
 - `src/rounds.js`: petunjuk, pendengaran, markah
 - `src/world.js`, `kit.js`, `materials.js`, `daylight.js`: dunia 3D dan cahaya, semua procedural
-- `src/audio.js`: semua bunyi dan muzik disintesis dengan Web Audio
+- `src/audio.js`: main rakaman stock CC0 dalam `public/audio` dengan arah dan jarak (sumber: `CREDITS.md`)
 - `src/pwa.js`, `sw.js`: install, offline, update detection, announcement
 
 ## Deploy dan release

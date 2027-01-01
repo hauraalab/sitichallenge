@@ -26,7 +26,8 @@ await writeFile('dist/version.json', JSON.stringify({ version: pkg.version, buil
 await writeFile('dist/changelog.json', JSON.stringify(log, null, 2));
 
 const icons = (await readdir('dist/icons').catch(() => [])).map((f) => 'icons/' + f);
-const list = ['./', 'manifest.webmanifest', ...files, ...icons];
+const audio = (await readdir('dist/audio')).map((f) => 'audio/' + f);
+const list = ['./', 'manifest.webmanifest', ...files, ...icons, ...audio];
 const sw = (await readFile('src/sw.js', 'utf8')).replaceAll('__VERSION__', JSON.stringify(pkg.version)).replaceAll('__FILES__', JSON.stringify(list));
 if (/__[A-Z]+__/.test(sw)) throw new Error('sw.js masih ada placeholder');
 new Function(sw); // pastikan sintaks sah

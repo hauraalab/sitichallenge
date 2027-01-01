@@ -35,7 +35,7 @@ const mode = () => G.MODES[opts.mode];
 const playing = () => S.screen === 'play' && !S.frozen && !UI.anyOpen();
 const kid = () => kids[opts.kid];
 
-function screen(s) { delete document.body.dataset.end; S.screen = s; document.body.dataset.screen = s; }
+function screen(s) { delete document.body.dataset.end; S.screen = s; document.body.dataset.screen = s; audio.scene = s === 'play' ? 'cari' : 'mula'; }
 
 function resetRound() {
   for (const c of S.clues || []) scene.remove(c.obj);
@@ -133,9 +133,9 @@ function call() {
   audio.duck();
   pulse.call();
   flock.birds.forEach((b) => { if (Math.hypot(b.x - P.x, b.z - P.z) < 5) { b.flee = 1; b.tx = b.x + (b.x - P.x); b.tz = b.z + (b.z - P.z); } });
-  if (S.phase === 'pulang') { UI.say(P, 'Comot!', 1, { h: 1.55 }); S.reply = { t: 1, held: true }; return; }
-  UI.say(P, 'Comooot!', 1.1, { h: 1.55 });
-  S.reply = { t: 1.15 + Math.random() * 0.35 };
+  if (S.phase === 'pulang') { UI.say(P, 'Pss pss!', 1, { h: 1.55 }); S.reply = { t: 1, held: true }; return; }
+  UI.say(P, 'Pss pss pss! Comot!', 1.3, { h: 1.55 });
+  S.reply = { t: 1.4 + Math.random() * 0.35 };
 }
 function reply() {
   const r = S.reply;
@@ -188,7 +188,7 @@ function act() {
     UI.tally(S.nClue, S.nTotal, S.nMar);
   } else {
     S.search = { t: 1.05, spot: n.o };
-    audio.rustle();
+    audio.rustle(n.o.kind);
   }
   $('act').hidden = true;
   S.near = null;
@@ -247,8 +247,8 @@ function finish(win) {
     cam.k = calm ? 1 : 0;
     cam.from = { pos: cam.pos.clone(), look: cam.look.clone(), az: light.az };
     Object.assign(P, { x: -4.6, z: 22.2, a: 0.35 });
-    audio.pick(true);
-    audio.purr(0.8);
+    audio.win();
+    audio.purr(1.2);
     bits.burst(P.x, 1.3, P.z, 30, ['#ff6f8d', '#ffce3a', '#fff'], 1.2);
   } else audio.beduk(5);
   S.end = { t: calm ? 0.6 : 3, win };
@@ -476,7 +476,7 @@ function wire() {
   $('vol-mus').oninput = (e) => { opts.mus = +e.target.value; audio.setVol('muzik', opts.mus); save(); };
   $('opt-wave').onchange = (e) => { opts.wave = e.target.checked; save(); };
   $('opt-lite').onchange = (e) => { opts.lite = e.target.checked; $('litenote').hidden = false; save(); };
-  const book = () => { if (!playing()) return; audio.ui(); input.clear(); UI.drawMap(world.mapCanvas, world.EXT, { x: P.x, z: P.z, a: P.a, marks: S.marks }); UI.notes(S.notes); UI.open('d-book'); };
+  const book = () => { if (!playing()) return; audio.book(); input.clear(); UI.drawMap(world.mapCanvas, world.EXT, { x: P.x, z: P.z, a: P.a, marks: S.marks }); UI.notes(S.notes); UI.open('d-book'); };
   const pause = () => { if (!playing()) return; audio.ui(); input.clear(); UI.open('d-pause'); };
   input = new Input(renderer.domElement, { playing, call, act, book, pause });
   $('call').onclick = call; $('act').onclick = act; $('book').onclick = book; $('pause').onclick = pause;
@@ -523,6 +523,8 @@ async function boot() {
   flies = new Butterflies(scene);
   pulse = new Pulse(scene);
   audio.vol = { bunyi: opts.sfx, muzik: opts.mus };
+  audio.preload();
+  for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => audio.start(), { capture: true }); // browser perlukan sentuhan sebelum bunyi
   wire();
   resize();
   toTitle();

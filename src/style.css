@@ -106,6 +106,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .sw{appearance:none;flex:none;width:62px;height:36px;border-radius:18px;background:#b9c2d3;position:relative;margin:0;transition:background .15s;cursor:pointer}
 .sw::after{content:"";position:absolute;left:4px;top:4px;width:28px;height:28px;border-radius:50%;background:#fff;transition:translate .15s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sw:checked{background:var(--daun)}.sw:checked::after{translate:26px 0}
+.cred{margin-top:10px;font-size:15px}.cred summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;color:var(--cobalt);text-decoration:underline;text-underline-offset:4px}.cred p{margin-bottom:8px}
 .appver{margin-top:14px;padding-top:14px;border-top:2px dashed #b4c3de}.appver h3{font:800 20px/1.1 var(--disp);color:var(--cobalt);margin-bottom:4px}
 .appver .go{margin-top:12px;gap:10px}.appver .go .mini{padding:0 15px;flex:1 0 auto}.appver ul{margin:6px 0 0 18px;list-style:disc;font-size:15px}
 #d-install{text-align:center}#d-install img{margin:0 auto 10px;display:block;border-radius:20px}
