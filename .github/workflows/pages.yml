@@ -1,4 +1,4 @@
-# Uji, bina dan terbitkan game ke GitHub Pages setiap kali main berubah.
+# Uji, bina dan terbitkan semua challenge ke GitHub Pages setiap kali main berubah.
 # Sekali sahaja: Settings > Pages > Source > GitHub Actions.
 name: Terbit ke GitHub Pages
 on:
@@ -24,11 +24,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+          cache-dependency-path: challenges/*/package-lock.json
       - run: npm test
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: site
       - id: deploy
         uses: actions/deploy-pages@v5
