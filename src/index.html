@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Comot, Jom Balik!</title>
+<meta name="claude:search" content="A cosy 3D top-down adventure game in Malay, set in a Malaysian kampung at golden hour. The player walks a child through stilt houses, banana groves and bushes, calls a lost kitten and follows its directional meows, then carries it home before dusk. Also findable as kucing hilang, lost kitten game, permainan kampung.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="description" content="Anak kucing awak hilang di kampung. Panggil, dengar sahutannya, dan bawa pulang sebelum senja.">
+<meta name="theme-color" content="#1f4fa3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Comot">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Comot, Jom Balik!">
+<meta property="og:description" content="Cari anak kucing di kampung sebelum senja.">
+<meta property="og:image" content="shots/wide.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/apple-180.png">
+<link rel="stylesheet" href="%CSS%">
+</head>
+<body data-screen="load">
+<div id="updatebar" role="status" hidden>
+  <p><strong>Versi baharu dah ada.</strong> Habiskan pusingan awak dulu, lepas tu update.</p>
+  <button id="updnow" class="mini">Update sekarang</button>
+  <button id="updlater" class="mini ghost" aria-label="Tutup makluman update">Nanti</button>
+</div>
+
+<main id="stage">
+  <canvas id="c" aria-label="Dunia kampung"></canvas>
+  <div id="vignette"></div>
+
+  <div id="loading"><svg class="paw" viewBox="0 0 64 64" aria-hidden="true"><use href="#i-paw"/></svg><p>Menyapu halaman…</p></div>
+
+  <section id="title" aria-label="Skrin mula">
+    <div class="lead">
+      <h1><span>Comot,</span> <span>jom balik!</span></h1>
+      <p class="tag">Anak kucing awak hilang di kampung. Panggil dia, dengar sahutannya, dan bawa pulang sebelum senja.</p>
+      <div class="picks">
+        <fieldset id="kid"><legend>Siapa cari</legend>
+          <label><input type="radio" name="kid" value="melur" id="kid-melur"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="9" cy="25" r="5" fill="#2a1a14"/><circle cx="39" cy="25" r="5" fill="#2a1a14"/><circle cx="24" cy="22" r="15" fill="#2a1a14"/><circle cx="24" cy="26" r="12" fill="#d39a6a"/><path d="M12 24c2-9 22-9 24 0-7-5-17-5-24 0" fill="#2a1a14"/><circle cx="19" cy="27" r="1.8" fill="#1d1310"/><circle cx="29" cy="27" r="1.8" fill="#1d1310"/><path d="M21 32q3 3 6 0" stroke="#8c3a33" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="11" cy="20" r="2.6" fill="#ffd24a"/><circle cx="37" cy="20" r="2.6" fill="#ffd24a"/></svg>Melur</span></label>
+          <label><input type="radio" name="kid" value="awang" id="kid-awang"><span><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="21" r="14" fill="#231812"/><circle cx="12" cy="27" r="3" fill="#c98d5e"/><circle cx="36" cy="27" r="3" fill="#c98d5e"/><circle cx="24" cy="26" r="12" fill="#c98d5e"/><path d="M12 23c1-8 23-8 24 0l-4-2-3 2-4-3-4 3-4-3z" fill="#231812"/><circle cx="19" cy="27" r="1.8" fill="#1d1310"/><circle cx="29" cy="27" r="1.8" fill="#1d1310"/><path d="M21 32q3 3 6 0" stroke="#8c3a33" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>Awang</span></label>
+        </fieldset>
+        <fieldset id="mode"><legend>Masa sebelum senja</legend>
+          <label><input type="radio" name="mode" value="santai" id="mode-santai"><span>Santai</span></label>
+          <label><input type="radio" name="mode" value="biasa" id="mode-biasa"><span>Biasa</span></label>
+          <label><input type="radio" name="mode" value="cabaran" id="mode-cabaran"><span>Cabaran</span></label>
+        </fieldset>
+      </div>
+      <p id="modenote"></p>
+      <div class="go">
+        <button id="play" class="big">Mula cari</button>
+        <button id="install" class="big alt"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-install"/></svg>Install game</button>
+      </div>
+      <nav>
+        <button id="help">Cara main</button>
+        <button id="settings">Tetapan</button>
+        <span id="ver"></span>
+      </nav>
+    </div>
+  </section>
+
+  <div id="hud">
+    <div id="dial" class="plate" role="img" aria-label="Masa sebelum senja">
+      <svg viewBox="0 0 132 74" aria-hidden="true">
+        <defs>
+          <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop id="ds1" offset="0" stop-color="#6fb0dd"/><stop id="ds2" offset="1" stop-color="#ffe0a0"/></linearGradient>
+          <clipPath id="dclip"><path d="M4 74V66a62 62 0 0 1 124 0v8z"/></clipPath>
+        </defs>
+        <g clip-path="url(#dclip)">
+          <rect width="132" height="74" fill="url(#dsky)"/>
+          <path d="M14 66a52 52 0 0 1 104 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-dasharray="1 6" stroke-linecap="round"/>
+          <circle id="dsunhalo" r="15" fill="#fff3b8" opacity=".45"/><circle id="dsun" r="8.5" fill="#ffd23f"/>
+          <path id="dland" d="M0 74V63q14-6 28-2 6-2 12-1v-8h-4l11-8 11 8h-4v9q16 1 24-1 2-9 3-17-5 0-8 5 0-6 7-7-4-3-9-1 5-5 10 0 4-6 10-2-5 0-8 3 7 0 7 7-3-4-7-5 0 9-1 17 18-6 44 0v11z" fill="#24503a"/>
+        </g>
+      </svg>
+      <p><b id="time">5:30</b> petang</p>
+    </div>
+    <div id="goal"><p id="goaltext">Cari Comot</p><p id="tally"><span id="paws" role="img"></span><span id="mar" role="img"><i></i><b>0</b></span></p></div>
+    <div id="tools">
+      <button id="book" class="plate round" aria-label="Buku nota dan peta"><svg viewBox="0 0 24 24"><use href="#i-book"/></svg><kbd>M</kbd></button>
+      <button id="pause" class="plate round" aria-label="Berhenti sekejap"><svg viewBox="0 0 24 24"><use href="#i-pause"/></svg></button>
+    </div>
+    <div id="zone" aria-live="polite"></div>
+    <div id="caption" aria-live="polite"></div>
+    <div id="acts">
+      <button id="act" class="plate" hidden><kbd>E</kbd><span>Cari</span></button>
+      <button id="call" class="plate"><svg viewBox="0 0 48 48" aria-hidden="true"><use href="#i-call"/></svg><span>Panggil</span><kbd>Space</kbd></button>
+    </div>
+    <div id="stick"><i></i></div>
+    <div id="bubbles"></div>
+  </div>
+</main>
+
+<dialog id="d-help" aria-labelledby="h-help"><h2 id="h-help">Cara main</h2>
+  <ul class="how">
+    <li><svg viewBox="0 0 48 48"><use href="#i-walk"/></svg><div><b>Jalan</b><p class="touch">Seret jari di mana-mana atas skrin.</p><p class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau anak panah. Boleh juga tahan dan seret mouse.</p></div></li>
+    <li><svg viewBox="0 0 48 48"><use href="#i-call"/></svg><div><b>Panggil Comot</b><p>Tekan <em>Panggil</em> untuk buat "pss pss pss", lepas tu dengar. Kiri kanan ikut telinga, bunyi jelas maksudnya dekat. Gelombang kuning di kaki tunjuk arahnya.</p></div></li>
+    <li><svg viewBox="0 0 64 64"><use href="#i-paw"/></svg><div><b>Cari petunjuk</b><p>Kilauan atas tanah ialah kesan Comot. Tanya orang kampung juga. Semuanya disimpan dalam buku nota.</p></div></li>
+    <li><svg viewBox="0 0 24 24"><use href="#i-home"/></svg><div><b>Selongkar, lepas tu balik</b><p>Comot suka bawah rumah, celah pokok pisang dan semak. Dah dapat, bawa dia ke tangga rumah sebelum matahari terbenam.</p></div></li>
+  </ul>
+  <p class="soft">Paling best pakai earphone.</p>
+  <form method="dialog"><button class="big" id="help-ok">Faham</button></form>
+</dialog>
+
+<dialog id="d-set" aria-labelledby="h-set"><h2 id="h-set">Tetapan</h2>
+  <label class="row">Bunyi<input type="range" id="vol-sfx" min="0" max="1" step="0.05"></label>
+  <label class="row">Muzik<input type="range" id="vol-mus" min="0" max="1" step="0.05"></label>
+  <label class="row">Tunjuk arah bunyi atas tanah<input type="checkbox" id="opt-wave" class="sw"></label>
+  <label class="row">Grafik ringan<input type="checkbox" id="opt-lite" class="sw"></label>
+  <p class="soft" id="litenote" hidden>Grafik bertukar lepas game dibuka semula.</p>
+  <details class="cred"><summary>Kredit bunyi dan lagu</summary><p>Semua rakaman stock CC0 (domain awam).</p><p><b>Lagu:</b> Ethnic Malay Music (skjor1), Bali Xylophone 2 (thedialogueproject), Gamelan Melody (shinobidragon04).</p><p><b>Bunyi:</b> adneonlux, aminut, eksaa, isaiah658, JarredGibb, jsbarrett, Kenney, klangfabrik, maphill, musicradiocreative, Oneirophile, peridactyloptrix, qubodup, rubberduck, Ryding, soundofsong, Versilian Studios (VCSL).</p></details>
+  <section class="appver">
+    <h3>Versi app</h3>
+    <p><b id="v-now"></b> <span id="v-date"></span></p>
+    <p id="v-status" role="status"></p>
+    <ul id="v-changes"></ul>
+    <div class="go"><button id="v-check" class="mini">Semak update</button><button id="v-update" class="mini" hidden>Update sekarang</button><button id="install2" class="mini">Install game</button></div>
+  </section>
+  <form method="dialog"><button class="big" id="set-ok">Siap</button></form>
+</dialog>
+
+<dialog id="d-install" aria-labelledby="h-inst"><h2 id="h-inst">Install game</h2>
+  <img src="icons/icon.svg" alt="" width="88" height="88">
+  <div id="inst-body"></div>
+  <form method="dialog"><button class="big" id="inst-ok">Okey</button></form>
+</dialog>
+
+<dialog id="d-book" aria-labelledby="h-book">
+  <div class="spread">
+    <div class="map"><canvas id="map" width="900" height="900" role="img" aria-label="Peta kampung"></canvas></div>
+    <div class="notes"><h2 id="h-book">Buku nota</h2><ol id="notes"></ol>
+      <form method="dialog"><button class="big" id="book-ok">Sambung cari</button></form></div>
+  </div>
+</dialog>
+
+<dialog id="d-pause" aria-labelledby="h-pause"><h2 id="h-pause">Berhenti sekejap</h2><p>Matahari tunggu awak.</p>
+  <div class="stack"><button class="big" id="p-resume">Sambung</button><button class="big alt" id="p-restart">Mula semula</button><button class="big alt" id="p-set">Tetapan</button><button class="big alt" id="p-quit">Skrin utama</button></div>
+</dialog>
+
+<dialog id="d-end" aria-labelledby="e-head"><h2 id="e-head"></h2><p id="e-sub"></p>
+  <div id="e-fish" role="img"></div><ul id="e-goals"></ul>
+  <div class="stack"><button class="big" id="e-again">Main lagi</button><button class="big alt" id="e-home">Skrin utama</button></div>
+</dialog>
+
+<dialog id="d-ann" aria-labelledby="a-title"><h2 id="a-title"></h2><p id="a-body"></p><form method="dialog"><button class="big" id="a-ok">Faham</button></form></dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-paw" viewBox="0 0 64 64"><ellipse cx="32" cy="43" rx="14" ry="12"/><ellipse cx="12" cy="29" rx="6.5" ry="8.5" transform="rotate(-24 12 29)"/><ellipse cx="25" cy="15" rx="6.5" ry="9.5" transform="rotate(-6 25 15)"/><ellipse cx="40" cy="15" rx="6.5" ry="9.5" transform="rotate(6 40 15)"/><ellipse cx="53" cy="29" rx="6.5" ry="8.5" transform="rotate(24 53 29)"/></symbol>
+  <symbol id="i-call" viewBox="0 0 48 48"><path d="M7 20v9a3 3 0 0 0 3 3h4l12 8V9L14 17h-4a3 3 0 0 0-3 3z" fill="currentColor"/><path d="M31 18q4 6.5 0 13M36 13q8 11.500 0 23" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-walk" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 6" stroke-linecap="round"/><circle cx="29" cy="19" r="9" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M12 2 1.500 11H5v6h14v-6h3.500zM6 18h2v4H6zm10 0h2v4h-2zm-6-5h4v4h-4z" fill="currentColor" fill-rule="evenodd"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.500C6 4 9 4 11.200 5.600v14C9 18 6 18 3 19.500zM21 5.500C18 4 15 4 12.800 5.600v14C15 18 18 18 21 19.500z" fill="currentColor"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4.200" height="14" rx="1.600" fill="currentColor"/><rect x="13.800" y="5" width="4.200" height="14" rx="1.600" fill="currentColor"/></symbol>
+  <symbol id="i-install" viewBox="0 0 24 24"><path d="M12 3v11m0 0-4.500-4.500M12 14l4.500-4.500M4 17v2.500A1.500 1.500 0 0 0 5.500 21h13a1.500 1.500 0 0 0 1.500-1.500V17" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fish" viewBox="0 0 64 40"><path d="M4 20C14 4 34 3 46 18L60 7q-3 13 0 26L46 22C34 37 14 36 4 20z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 10H5v11h14V10h-2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+<script type="module" src="%JS%"></script>
+</body>
+</html>

@@ -1,0 +1,23 @@
+[
+  {
+    "version": "1.1.0",
+    "date": "2027-01-01",
+    "type": "minor",
+    "changes": [
+      "Replaced all synthesized audio with CC0 stock recordings.",
+      "Added three music tracks for title, search and dusk.",
+      "Added audio credits in Settings."
+    ]
+  },
+  {
+    "version": "1.0.0",
+    "date": "2027-01-01",
+    "type": "major",
+    "changes": [
+      "Added 3D kampung world with stilt houses, banana grove, bushes, river and paddy fields.",
+      "Added call mechanic with HRTF spatial audio replies from the kitten.",
+      "Added clues, villager hints, notebook map and three difficulty modes.",
+      "Added install prompt, offline support, update detection and announcements."
+    ]
+  }
+]
