@@ -1,0 +1,13 @@
+[
+  {
+    "version": "1.0.0",
+    "date": "2027-01-01",
+    "type": "major",
+    "changes": [
+      "Added 3D kampung world with stilt houses, banana grove, bushes, river and paddy fields.",
+      "Added call mechanic with HRTF spatial audio replies from the kitten.",
+      "Added clues, villager hints, notebook map and three difficulty modes.",
+      "Added install prompt, offline support, update detection and announcements."
+    ]
+  }
+]
