@@ -55,7 +55,8 @@ fieldset input:checked+span{background:var(--cobalt);color:#fff}
 #modenote{margin:10px 2px 18px;font-size:15px;text-shadow:0 1px 6px rgba(20,16,50,.8)}
 .go{display:flex;flex-wrap:wrap;gap:14px 16px}
 #title nav{display:flex;align-items:center;gap:6px 22px;margin-top:18px;flex-wrap:wrap}
-#title nav button{min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 6px rgba(20,16,50,.8)}
+#title nav a{color:inherit;display:inline-flex;align-items:center}
+#title nav button,#title nav a{min-height:44px;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-shadow:0 1px 6px rgba(20,16,50,.8)}
 #ver{font-size:14px;opacity:.85}
 
 /* HUD */

@@ -1,11 +1,13 @@
 // Nilai versi dan senarai fail diisi oleh scripts/build.mjs
-const CACHE = 'comot-' + __VERSION__;
+// Satu domain dikongsi semua challenge, jadi sentuh cache sendiri sahaja.
+const PREFIX = 'cari-comot-';
+const CACHE = PREFIX + __VERSION__;
 const FILES = __FILES__;
 const LIVE = /\/(version|announcements)\.json$|\/sw\.js$/; // jangan sekali-kali di-cache
 
 self.addEventListener('install', (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' }))))));
 self.addEventListener('activate', (e) => e.waitUntil((async () => {
-  for (const k of await caches.keys()) if (k !== CACHE) await caches.delete(k);
+  for (const k of await caches.keys()) if (k.startsWith(PREFIX) && k !== CACHE) await caches.delete(k);
   await self.clients.claim();
 })()));
 self.addEventListener('message', (e) => { if (e.data === 'skipWaiting') self.skipWaiting(); });

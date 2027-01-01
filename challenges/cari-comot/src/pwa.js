@@ -60,7 +60,7 @@ async function update() {
       w.postMessage('skipWaiting');
       await Promise.race([swapped, new Promise((r) => setTimeout(r, 4000))]);
     }
-    for (const k of await caches.keys()) await caches.delete(k);
+    for (const k of await caches.keys()) if (k.startsWith('cari-comot-')) await caches.delete(k); // domain dikongsi challenge lain
   } catch { /* tetap reload */ }
   location.replace(`${location.pathname}?v=${Date.now()}`);
 }
@@ -98,6 +98,7 @@ export function initPwa() {
     if (want && isNewer(want, VERSION)) { $('a-title').textContent = 'Update belum masuk'; $('a-body').textContent = 'Tutup semua tab dan app Comot, lepas tu buka semula untuk dapat versi baharu.'; open('d-ann'); }
   } catch { /* */ }
   if (/[?&]v=\d+/.test(location.search)) history.replaceState(null, '', location.pathname);
+  $('semua').hidden = framed || standalone();
   if (framed) return; // preview dalam iframe: tiada service worker
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1'))
     navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((r) => { reg = r; }).catch(() => {});
